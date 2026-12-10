@@ -149,6 +149,7 @@ type ShopCollection = keyof typeof SHOP_COLLECTIONS
 function ShopPage({ add, collection }: { add: (product: Product) => void; collection?: string }) {
   const [search, setSearch] = useState('')
   const [selectedCollection, setSelectedCollection] = useState(collection && collection in SHOP_COLLECTIONS ? collection : 'All')
+  const [variety, setVariety] = useState('All')
   const [origin, setOrigin] = useState('All')
   const [roast, setRoast] = useState('All')
   const [sort, setSort] = useState('Featured')
@@ -158,14 +159,15 @@ function ShopPage({ add, collection }: { add: (product: Product) => void; collec
     const result = products.filter((product) => {
       if (!product.active) return false
       const matchesCollection = selectedCollection === 'All' || (selectedCollection in SHOP_COLLECTIONS && SHOP_COLLECTIONS[selectedCollection as ShopCollection].matches(product))
-      return matchesCollection && (origin === 'All' || product.origin.includes(origin)) && (roast === 'All' || product.roast === roast) && `${product.name} ${product.origin}`.toLowerCase().includes(search.toLowerCase())
+      const matchesVariety = variety === 'All' || product.name.includes(variety)
+      return matchesCollection && matchesVariety && (origin === 'All' || product.origin.includes(origin)) && (roast === 'All' || product.roast === roast) && `${product.name} ${product.origin}`.toLowerCase().includes(search.toLowerCase())
     })
     if (sort === 'Price low–high') result.sort((a, b) => a.prices['250g'] - b.prices['250g'])
     if (sort === 'Price high–low') result.sort((a, b) => b.prices['250g'] - a.prices['250g'])
     if (sort === 'Top rated') result.sort((a, b) => b.rating - a.rating)
     return result
-  }, [origin, roast, search, sort, selectedCollection])
-  const filterPanel = <aside className={filtersOpen ? 'filters open' : 'filters'}><div className="filter-mobile-head"><strong>Filters</strong><button onClick={() => setFiltersOpen(false)}><X /></button></div><FilterGroup title="Coffee Variety" options={['All', ...Object.values(SHOP_COLLECTIONS).map((item) => item.title)]} value={selectedCollection === 'All' ? 'All' : SHOP_COLLECTIONS[selectedCollection as ShopCollection].title} setValue={(value) => setSelectedCollection(value === 'All' ? 'All' : Object.entries(SHOP_COLLECTIONS).find(([, item]) => item.title === value)?.[0] || 'All')} /><FilterGroup title="Origin" options={['All', 'Benguet', 'Sagada', 'Batangas', 'Kalinga']} value={origin} setValue={setOrigin} /><FilterGroup title="Roast Level" options={['All', 'Medium', 'Medium-Dark', 'Dark']} value={roast} setValue={setRoast} /></aside>
+  }, [origin, roast, search, sort, selectedCollection, variety])
+  const filterPanel = <aside className={filtersOpen ? 'filters open' : 'filters'}><div className="filter-mobile-head"><strong>Filters</strong><button onClick={() => setFiltersOpen(false)}><X /></button></div><FilterGroup title="Coffee Variety" options={['All', 'Arabica', 'Robusta', 'Liberica', 'Excelsa']} value={variety} setValue={setVariety} /><FilterGroup title="Origin" options={['All', 'Benguet', 'Sagada', 'Batangas', 'Kalinga']} value={origin} setValue={setOrigin} /><FilterGroup title="Roast Level" options={['All', 'Light', 'Medium', 'Medium-Dark', 'Dark']} value={roast} setValue={setRoast} /></aside>
   return (
     <main className="shop-page">
       <Title eyebrow={selectedCollectionInfo ? 'COFFEE VARIETY' : 'OUR COFFEE'} subtitle={selectedCollectionInfo?.subtitle || 'Philippine-grown beans roasted fresh for every brew method'}>{selectedCollectionInfo?.title || 'All Philippine Coffee'}</Title>
