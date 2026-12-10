@@ -1,7 +1,8 @@
 {
+  "title": "Kape Alpas Coffee Store",
   "description": "Shop Philippine specialty coffee beans, manage subscriptions and orders, or oversee Kape Alpas inventory, sales, customers, and suppliers in one platform.",
   "robots": {
-    "index": false
+    "index": true
   },
   "accessibility": {
     "addBypassLinks": false,

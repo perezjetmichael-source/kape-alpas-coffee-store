@@ -697,3 +697,7 @@ button.table-row { width: 100%; border-left: 0; border-right: 0; border-top: 0; 
 .product-review-list .card small { color: var(--muted); font-size: 9px; }
 @media (max-width: 700px) { .product-review-list { grid-template-columns: 1fr; } }
 .settings-success { margin-bottom: 14px; padding: 10px 12px; border: 1px solid #b9d9c2; border-radius: 8px; background: #f0faf2; color: #28643b; font-size: 11px; }
+
+.choice.unavailable { cursor: not-allowed; opacity: .58; }
+.choice.unavailable em { margin-left: auto; color: var(--muted); font-size: 10px; font-style: normal; font-weight: 700; white-space: nowrap; }
+.choice.unavailable:hover { border-color: var(--tan); background: transparent; }
