@@ -118,14 +118,13 @@ main:not(.admin-login, .admin-main) { min-height: 60vh; }
 .product-buy strong { font-size: 15px; }
 .product-buy small { color: var(--muted); font-size: 10px; }
 .product-buy .btn { min-height: 34px; padding: 7px 13px; }
-.collection-grid { margin-top: 27px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-.collection-card { height: 260px; padding: 24px; border: 0; border-radius: 15px; display: flex; align-items: end; position: relative; overflow: hidden; color: white; background-image: linear-gradient(0deg, rgb(28 12 7 / 90%), transparent 75%), url('/coffee-products.png'); background-size: auto 125%; text-align: left; }
-.collection-card:after { content: ''; position: absolute; inset: 0; border: 1px solid rgb(255 255 255 / 12%); border-radius: inherit; }
-.collection-card span { position: relative; z-index: 1; }
-.collection-card strong, .collection-card small, .collection-card b { display: block; }
-.collection-card strong { font-family: 'Manrope'; font-size: 22px; }
-.collection-card small { margin: 4px 0 15px; color: #e9ded4; }
-.collection-card b { display: flex; align-items: center; gap: 4px; color: #e9a660; font-size: 11px; }
+.guide-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.guide-card { min-height: 205px; padding: 22px; border: 1px solid var(--tan); border-radius: 15px; background: var(--white); color: var(--espresso); text-align: left; display: flex; flex-direction: column; align-items: flex-start; transition: transform .2s ease, border-color .2s ease; }
+.guide-card:hover { transform: translateY(-3px); border-color: var(--caramel); }
+.guide-icon { width: 38px; height: 38px; display: grid; place-items: center; border-radius: 50%; background: var(--espresso); color: #e9a660; font: 700 12px 'Manrope'; letter-spacing: .08em; }
+.guide-card strong { margin-top: 22px; font: 700 18px 'Manrope'; }
+.guide-card small { margin-top: 5px; color: var(--muted); font-size: 12px; }
+.guide-card b { margin-top: auto; padding-top: 18px; display: flex; align-items: center; gap: 5px; color: var(--caramel); font-size: 11px; }
 .subscription-banner { width: min(1180px, calc(100% - 48px)); margin: 76px auto 0; padding: 42px 50px; border-radius: 16px; display: flex; align-items: center; justify-content: space-between; gap: 30px; background: var(--espresso); color: white; }
 .subscription-banner span { color: #dc9452; font-size: 9px; font-weight: 800; letter-spacing: .15em; }
 .subscription-banner h2 { margin: 5px 0; font-size: 28px; }
@@ -359,7 +358,17 @@ footer .logo small { color: #ae9c92; }
 .profile-card p { margin: 4px 0; color: var(--muted); font-size: 11px; }
 .profile-form { padding: 25px; }
 .profile-form > .btn { margin-top: 20px; }
-.content-page > .collection-grid { margin-top: 35px; }
+.content-intro { max-width: 650px; margin: 18px 0 0; color: var(--muted); }
+.guide-detail-grid { margin-top: 35px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+.guide-detail { padding: 30px; }
+.guide-detail h2 { margin: 20px 0 8px; font: 700 23px 'Manrope'; }
+.guide-detail p { margin: 0; color: var(--muted); font-size: 13px; }
+.guide-specs { margin: 23px 0 18px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.guide-specs span { padding: 12px; background: var(--cream-2); border-radius: 8px; }
+.guide-specs small, .guide-specs strong { display: block; }
+.guide-specs small { color: var(--muted); font-size: 10px; text-transform: uppercase; letter-spacing: .08em; }
+.guide-specs strong { margin-top: 4px; font-size: 12px; }
+.guide-beans { display: block; margin-bottom: 20px; color: var(--muted); font-size: 11px; }
 .prose { max-width: 750px; margin-top: 35px; padding: 45px; }
 .prose > svg { color: var(--caramel); }
 .prose h2 { margin-top: 15px; font-size: 25px; }
@@ -588,8 +597,7 @@ button.table-row { width: 100%; border-left: 0; border-right: 0; border-top: 0; 
   .hero h1 { font-size: 48px; }
   .feature-strip { grid-template-columns: repeat(2, 1fr); }
   .product-grid, .shop-results .product-grid { grid-template-columns: repeat(2, 1fr); }
-  .collection-grid { grid-template-columns: 1fr; }
-  .collection-card { height: 220px; background-size: cover; }
+  .guide-grid { grid-template-columns: repeat(2, 1fr); }
   .subscription-banner { padding: 35px; }
   .testimonials > div:last-child { grid-template-columns: 1fr; }
   .footer-grid { grid-template-columns: 2fr 1fr 1fr; }
@@ -658,6 +666,7 @@ button.table-row { width: 100%; border-left: 0; border-right: 0; border-top: 0; 
   .account-list .card > .btn, .account-list .card > div:last-child { grid-column: 1 / -1; }
   .account-list .card > div:last-child { display: flex; gap: 4px; }
   .prose { padding: 28px; }
+  .guide-detail-grid { grid-template-columns: 1fr; }
   .admin-login > section { padding: 35px 25px; }
   .admin-login > section:first-child { min-height: 650px; }
   .admin-login-copy h1 { font-size: 39px; }

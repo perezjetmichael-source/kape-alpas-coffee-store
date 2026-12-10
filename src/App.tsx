@@ -44,8 +44,8 @@ function StoreHeader({ user, cartCount, onCart, onLogout }: { user: string | nul
       <header className="store-header">
         <button className="nav-logo" onClick={() => nav('home')}><Logo /></button>
         <nav className={mobile ? 'main-nav open' : 'main-nav'}>
-          {['Shop', 'Collections', 'About Kape Alpas', 'Subscribe & Save'].map((label) => (
-            <button key={label} onClick={() => { nav(label === 'Shop' ? 'shop' : label === 'Collections' ? 'collections' : label === 'About Kape Alpas' ? 'about' : 'subscribe'); setMobile(false) }}>{label}</button>
+          {['Shop', 'Brew Guides', 'About Kape Alpas', 'Subscribe & Save'].map((label) => (
+            <button key={label} onClick={() => { nav(label === 'Shop' ? 'shop' : label === 'Brew Guides' ? 'guides' : label === 'About Kape Alpas' ? 'about' : 'subscribe'); setMobile(false) }}>{label}</button>
           ))}
         </nav>
         <div className="nav-actions">
@@ -62,13 +62,13 @@ function Footer() {
   const groups = {
     Shop: ['All Coffee', 'Arabica', 'Barako', 'Robusta'],
     Account: ['Sign In', 'Register', 'My Orders', 'Subscriptions', 'Addresses'],
-    Information: ['About Us', 'Our Farms', 'Brewing Guide', 'Wholesale', 'Contact'],
+    Information: ['About Us', 'Our Farms', 'Brew Guides', 'Wholesale', 'Contact'],
   }
   return (
     <footer>
       <div className="footer-grid">
         <div><Logo /><p>Philippine-grown coffee, roasted fresh and delivered nationwide.</p></div>
-        {Object.entries(groups).map(([title, links]) => <div key={title}><strong>{title}</strong>{links.map((link) => <button key={link} onClick={() => nav(link === 'All Coffee' ? 'shop' : link === 'Sign In' ? 'signin' : link === 'Register' ? 'register' : link === 'My Orders' || link === 'Subscriptions' || link === 'Addresses' ? 'account' : link === 'About Us' || link === 'Our Farms' ? 'about' : 'info')}>{link}</button>)}</div>)}
+        {Object.entries(groups).map(([title, links]) => <div key={title}><strong>{title}</strong>{links.map((link) => <button key={link} onClick={() => nav(link === 'All Coffee' ? 'shop' : link === 'Sign In' ? 'signin' : link === 'Register' ? 'register' : link === 'My Orders' || link === 'Subscriptions' || link === 'Addresses' ? 'account' : link === 'About Us' || link === 'Our Farms' ? 'about' : link === 'Brew Guides' ? 'guides' : 'info')}>{link}</button>)}</div>)}
       </div>
       <div className="footer-bottom"><span>© 2026 Kape Alpas · Agila Corp.</span><span><button onClick={() => nav('info')}>Privacy Policy</button><button onClick={() => nav('info')}>Terms of Service</button><button onClick={() => nav('info')}>Refund Policy</button></span></div>
     </footer>
@@ -123,10 +123,8 @@ function HomePage({ add }: { add: (product: Product) => void }) {
           <div className="product-grid four">{products.slice(0, 4).map((product) => <ProductCard key={product.id} product={product} add={add} />)}</div>
         </section>
         <section className="section">
-          <Title eyebrow="FIND YOUR COFFEE">Shop Collections</Title>
-          <div className="collection-grid">
-            {[['Single Origin', 'Coffee from one Philippine growing region'], ['Blends', 'Carefully paired Philippine beans'], ['Dark Roast Favorites', 'Longer-roasted local beans']].map(([title, text], index) => <button key={title} className="collection-card" style={{ backgroundPosition: `${20 + index * 32}% center` }} onClick={() => nav('shop')}><span><strong>{title}</strong><small>{text}</small><b>Shop now <ArrowRight size={14} /></b></span></button>)}
-          </div>
+          <div className="section-head"><Title eyebrow="BREW BETTER AT HOME">Brew Guides</Title><button className="text-link" onClick={() => nav('guides')}>View all <ArrowRight size={15} /></button></div>
+          <div className="guide-grid home-guides">{BREW_GUIDES.map((guide) => <button key={guide.slug} className="guide-card" onClick={() => nav('guides')}><span className="guide-icon">{guide.icon}</span><strong>{guide.title}</strong><small>{guide.subtitle}</small><b>Read guide <ArrowRight size={14} /></b></button>)}</div>
         </section>
         <section className="subscription-banner"><div><span>SUBSCRIBE & SAVE</span><h2>Fresh coffee, every month.</h2><p>Choose your beans, grind, and quantity. We deliver fresh every month. Cancel anytime.</p></div><Button variant="accent" onClick={() => nav('subscribe')}>Start Subscription — Save 15%</Button></section>
         <section className="section testimonials">
@@ -138,39 +136,35 @@ function HomePage({ add }: { add: (product: Product) => void }) {
   )
 }
 
-const SHOP_COLLECTIONS = {
-  arabica: { title: 'Arabica Favorites', subtitle: 'Smooth Philippine Arabica beans from highland farms', matches: (product: Product) => product.name.includes('Arabica') },
-  dark: { title: 'Dark Roast Favorites', subtitle: 'Bold, full-bodied coffees for a deeper cup', matches: (product: Product) => product.roast === 'Dark' },
-  classics: { title: 'Local Classics', subtitle: 'Distinctive Philippine coffees, including Barako and Robusta', matches: (product: Product) => /Liberica|Barako|Robusta/.test(product.name) },
-} as const
+const BREW_GUIDES = [
+  { slug: 'pour-over', title: 'Pour-over', subtitle: 'Bright, clean, and aromatic', icon: '01', ratio: '1:16 coffee to water', grind: 'Medium-fine', temperature: '92–96°C', time: '3–4 minutes', beans: 'Arabica and Excelsa' },
+  { slug: 'french-press', title: 'French press', subtitle: 'Full-bodied and easygoing', icon: '02', ratio: '1:15 coffee to water', grind: 'Coarse', temperature: '92–94°C', time: '4 minutes', beans: 'Liberica and Arabica' },
+  { slug: 'espresso', title: 'Espresso', subtitle: 'Concentrated and balanced', icon: '03', ratio: '1:2 coffee to espresso', grind: 'Fine', temperature: '90–94°C', time: '25–30 seconds', beans: 'Robusta and Arabica' },
+  { slug: 'cold-brew', title: 'Cold brew', subtitle: 'Smooth and refreshing', icon: '04', ratio: '1:8 coffee to water', grind: 'Coarse', temperature: 'Room temperature', time: '12–16 hours', beans: 'Dark-roasted Robusta and Liberica' },
+] as const
 
-type ShopCollection = keyof typeof SHOP_COLLECTIONS
-
-function ShopPage({ add, collection }: { add: (product: Product) => void; collection?: string }) {
+function ShopPage({ add }: { add: (product: Product) => void }) {
   const [search, setSearch] = useState('')
-  const [selectedCollection, setSelectedCollection] = useState(collection && collection in SHOP_COLLECTIONS ? collection : 'All')
   const [variety, setVariety] = useState('All')
   const [origin, setOrigin] = useState('All')
   const [roast, setRoast] = useState('All')
   const [sort, setSort] = useState('Featured')
   const [filtersOpen, setFiltersOpen] = useState(false)
-  const selectedCollectionInfo = selectedCollection !== 'All' && selectedCollection in SHOP_COLLECTIONS ? SHOP_COLLECTIONS[selectedCollection as ShopCollection] : null
   const filtered = useMemo(() => {
     const result = products.filter((product) => {
       if (!product.active) return false
-      const matchesCollection = selectedCollection === 'All' || (selectedCollection in SHOP_COLLECTIONS && SHOP_COLLECTIONS[selectedCollection as ShopCollection].matches(product))
       const matchesVariety = variety === 'All' || product.name.includes(variety)
-      return matchesCollection && matchesVariety && (origin === 'All' || product.origin.includes(origin)) && (roast === 'All' || product.roast === roast) && `${product.name} ${product.origin}`.toLowerCase().includes(search.toLowerCase())
+      return matchesVariety && (origin === 'All' || product.origin.includes(origin)) && (roast === 'All' || product.roast === roast) && `${product.name} ${product.origin}`.toLowerCase().includes(search.toLowerCase())
     })
     if (sort === 'Price low–high') result.sort((a, b) => a.prices['250g'] - b.prices['250g'])
     if (sort === 'Price high–low') result.sort((a, b) => b.prices['250g'] - a.prices['250g'])
     if (sort === 'Top rated') result.sort((a, b) => b.rating - a.rating)
     return result
-  }, [origin, roast, search, sort, selectedCollection, variety])
+  }, [origin, roast, search, sort, variety])
   const filterPanel = <aside className={filtersOpen ? 'filters open' : 'filters'}><div className="filter-mobile-head"><strong>Filters</strong><button onClick={() => setFiltersOpen(false)}><X /></button></div><FilterGroup title="Coffee Variety" options={['All', 'Arabica', 'Robusta', 'Liberica', 'Excelsa']} value={variety} setValue={setVariety} /><FilterGroup title="Origin" options={['All', 'Benguet', 'Sagada', 'Batangas', 'Kalinga']} value={origin} setValue={setOrigin} /><FilterGroup title="Roast Level" options={['All', 'Light', 'Medium', 'Medium-Dark', 'Dark']} value={roast} setValue={setRoast} /></aside>
   return (
     <main className="shop-page">
-      <Title eyebrow={selectedCollectionInfo ? 'COFFEE VARIETY' : 'OUR COFFEE'} subtitle={selectedCollectionInfo?.subtitle || 'Philippine-grown beans roasted fresh for every brew method'}>{selectedCollectionInfo?.title || 'All Philippine Coffee'}</Title>
+      <Title eyebrow="OUR COFFEE" subtitle="Philippine-grown beans roasted fresh for every brew method">All Philippine Coffee</Title>
       <div className="shop-layout">
         {filterPanel}
         <div className="shop-results">
@@ -522,8 +516,8 @@ function AccountPage({ initialTab }: { initialTab?: string }) {
 }
 
 function ContentPage({ type }: { type: string }) {
-  const collection = type === 'collections'
-  return <main className="content-page"><Title eyebrow={collection ? 'CURATED FOR YOU' : type === 'subscribe' ? '15% OFF EVERY DELIVERY' : 'OUR STORY'}>{collection ? 'Coffee Collections' : type === 'subscribe' ? 'Subscribe & Save' : type === 'info' ? 'Customer Information' : 'Rooted in Philippine Highlands'}</Title>{collection ? <div className="collection-grid">{Object.entries(SHOP_COLLECTIONS).map(([key, item], index) => <button key={key} className="collection-card" style={{ backgroundPosition: `${20 + index * 32}% center` }} onClick={() => nav('shop', key)}><span><strong>{item.title}</strong><small>{item.subtitle}</small><b>Shop collection <ArrowRight size={14} /></b></span></button>)}</div> : <Card className="prose"><Coffee size={34} /><h2>{type === 'subscribe' ? 'Fresh beans on your schedule' : type === 'info' ? 'Policies, service, and support' : 'Coffee that supports local communities'}</h2><p>{type === 'subscribe' ? 'Choose any available beans, grind, size, and quantity. Subscribers save 15% on every delivery (every 2 weeks, monthly, or every 2 months) and may pause, skip, or cancel from their account at any time. Payment is Cash on Delivery.' : type === 'info' ? 'Orders are prepared after confirmation. Refund requests, account support, wholesale inquiries, and delivery questions are handled by our Kape Alpas team. Contact hello@kapealpas.ph for assistance.' : 'Kape Alpas works with partner farms and cooperatives in Benguet, Sagada, Batangas, and Kalinga. We source Philippine-grown beans and roast them in scheduled small batches for nationwide delivery.'}</p><Button onClick={() => nav(type === 'subscribe' ? 'shop' : 'collections')}>{type === 'subscribe' ? 'Choose Your Coffee' : 'Explore Our Coffee'}</Button></Card>}</main>
+  const guides = type === 'guides'
+  return <main className="content-page"><Title eyebrow={guides ? 'BREW BETTER AT HOME' : type === 'subscribe' ? '15% OFF EVERY DELIVERY' : 'OUR STORY'}>{guides ? 'Brew Guides' : type === 'subscribe' ? 'Subscribe & Save' : type === 'info' ? 'Customer Information' : 'Rooted in Philippine Highlands'}</Title>{guides ? <><p className="content-intro">Simple starting points for brewing Kape Alpas beans at home. Adjust the grind and brew time to your taste.</p><div className="guide-detail-grid">{BREW_GUIDES.map((guide) => <Card className="guide-detail" key={guide.slug}><span className="guide-icon">{guide.icon}</span><h2>{guide.title}</h2><p>{guide.subtitle}. Start with these measurements, then make the cup your own.</p><div className="guide-specs"><span><small>Ratio</small><strong>{guide.ratio}</strong></span><span><small>Grind</small><strong>{guide.grind}</strong></span><span><small>Water</small><strong>{guide.temperature}</strong></span><span><small>Time</small><strong>{guide.time}</strong></span></div><small className="guide-beans">Best with: {guide.beans}</small><Button variant="outline" onClick={() => nav('shop')}>Shop coffee <ArrowRight size={14} /></Button></Card>)}</div></> : <Card className="prose"><Coffee size={34} /><h2>{type === 'subscribe' ? 'Fresh beans on your schedule' : type === 'info' ? 'Policies, service, and support' : 'Coffee that supports local communities'}</h2><p>{type === 'subscribe' ? 'Choose any available beans, grind, size, and quantity. Subscribers save 15% on every delivery (every 2 weeks, monthly, or every 2 months) and may pause, skip, or cancel from their account at any time. Payment is Cash on Delivery.' : type === 'info' ? 'Orders are prepared after confirmation. Refund requests, account support, wholesale inquiries, and delivery questions are handled by our Kape Alpas team. Contact hello@kapealpas.ph for assistance.' : 'Kape Alpas works with partner farms and cooperatives in Benguet, Sagada, Batangas, and Kalinga. We source Philippine-grown beans and roast them in scheduled small batches for nationwide delivery.'}</p><Button onClick={() => nav(type === 'subscribe' ? 'shop' : 'guides')}>{type === 'subscribe' ? 'Choose Your Coffee' : 'Explore Brew Guides'}</Button></Card>}</main>
 }
 
 function AdminLogin({ onSignIn }: { onSignIn: () => void }) {
@@ -1118,7 +1112,7 @@ export default function App() {
     return <><StoreHeader user={user} cartCount={cart.reduce((s, i) => s + i.quantity, 0)} onCart={() => setCartOpen(true)} onLogout={() => {}} /><AuthPage mode="signin" onSignIn={resumeAfterSignIn} /><Footer /></>
   }
   let content: ReactNode
-  if (route.page === 'shop') content = <ShopPage collection={route.id} add={(p) => add(p)} />
+  if (route.page === 'shop') content = <ShopPage add={(p) => add(p)} />
   else if (route.page === 'product') content = <ProductPage id={route.id} add={add} onSubscribed={() => void refreshCatalog()} />
   else if (route.page === 'signin') content = <AuthPage mode="signin" onSignIn={signIn} />
   else if (route.page === 'register') content = <AuthPage mode="register" onSignIn={signIn} />
@@ -1134,7 +1128,7 @@ export default function App() {
   else if (route.page === 'confirmation') content = <ConfirmationPage orderNumber={confirmedOrder || undefined} />
   else if (route.page === 'tracking') content = <TrackingPage id={route.id} />
   else if (route.page === 'account') content = <AccountPage initialTab={route.id === 'subscriptions' ? 'Subscriptions' : undefined} />
-  else if (['collections', 'about', 'subscribe', 'info'].includes(route.page)) content = <ContentPage type={route.page} />
+  else if (['guides', 'about', 'subscribe', 'info'].includes(route.page)) content = <ContentPage type={route.page} />
   else content = <HomePage add={(p) => add(p)} />
   return <div className="app"><StoreHeader user={user} cartCount={cart.reduce((s, i) => s + i.quantity, 0)} onCart={() => setCartOpen(true)} onLogout={async () => { await signOut(); localStorage.removeItem('kape-user'); setUser(null); nav('home') }} />{content}<Footer />{cartOpen && <CartDrawer cart={cart} close={() => setCartOpen(false)} user={user} update={(index, delta) => setCart(cart.map((item, i) => i === index ? { ...item, quantity: Math.max(1, item.quantity + delta) } : item))} remove={(index) => setCart(cart.filter((_, i) => i !== index))} />}</div>
 }
